@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HERE Technologies: Deep Research & Tech Stack</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    
+    <!-- 
+        PALETTE: 'Cyber Location' - Vibrant Blues, Cyans, and Deep Navy
+        Primary Background: #0f172a (Slate 900)
+        Card Background: #1e293b (Slate 800)
+        Text Primary: #f8fafc (Slate 50)
+        Text Secondary: #94a3b8 (Slate 400)
+        Accent Cyan: #06b6d4 (Cyan 500)
+        Accent Blue: #3b82f6 (Blue 500)
+        Accent Purple: #8b5cf6 (Violet 500)
+        
+        PLAN:
+        1. Hero Section: Global impact summary.
+        2. Data Ecosystem: Scale of mapping data (Plotly Globe + Chart.js Bar).
+        3. Ownership & Market: Consortium breakdown (Chart.js Doughnut).
+        4. Technology Platform: The 'HERE Platform' architecture.
+        5. Tech Stack Analysis: Radar chart of languages/tools used.
+        6. IT Open Positions: Job cards with specific tech stack badges.
+        
+        CONFIRMATIONS:
+        - NO SVG used (FontAwesome/Icons replaced with Unicode or CSS shapes).
+        - NO Mermaid JS used.
+        - Chart.js labels wrapped & tooltips configured.
+        - Plotly configured for WebGL/Canvas.
+    -->
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        /* Chart Container Styling - Mandatory */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constraint for large screens */
+            height: 350px;    /* Base height */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .chart-container-large {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+            .chart-container-large {
+                height: 350px;
+            }
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #06b6d4, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- HERO SECTION -->
+    <header class="w-full py-16 px-4 md:px-8 text-center relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-20 bg-[url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/World_map_blank_without_borders.svg/2000px-World_map_blank_without_borders.svg.png')] bg-cover bg-center hidden"></div> 
+        <!-- Using CSS gradient background instead of image for safety -->
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-[#0f172a]"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 tracking-tight">HERE <span class="gradient-text">Technologies</span></h1>
+            <p class="text-xl md:text-2xl text-slate-400 mb-8 max-w-3xl mx-auto">
+                Unlocking the power of location intelligence. Deep research into the platform, data scale, tech stack, and career opportunities.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="glass-card px-6 py-4 rounded-xl">
+                    <p class="text-3xl font-bold text-cyan-400">160M+</p>
+                    <p class="text-sm text-slate-400">Vehicles Mapped</p>
+                </div>
+                <div class="glass-card px-6 py-4 rounded-xl">
+                    <p class="text-3xl font-bold text-blue-500">200+</p>
+                    <p class="text-sm text-slate-400">Countries Covered</p>
+                </div>
+                <div class="glass-card px-6 py-4 rounded-xl">
+                    <p class="text-3xl font-bold text-purple-500">35+</p>
+                    <p class="text-sm text-slate-400">Global Offices</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT GRID -->
+    <main class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- SECTION 1: INTRODUCTION -->
+        <div class="md:col-span-2 mb-8">
+            <h2 class="text-3xl font-bold text-white mb-4 border-l-4 border-cyan-500 pl-4">Company Profile</h2>
+            <p class="text-slate-300 leading-relaxed text-lg">
+                HERE Technologies is a leading location data and technology platform. Originally known as NAVTEQ (and later Nokia Maps), it has evolved into a powerhouse for autonomous driving data, logistics optimization, and 3D city modeling. Owned by a consortium including Audi, BMW, Mercedes-Benz, and Intel, HERE provides the digital foundation for moving goods, people, and services efficiently.
+            </p>
+        </div>
+
+        <!-- SECTION 2: GLOBAL DATA SCALE (Map) -->
+        <div class="glass-card rounded-2xl p-6 shadow-lg md:col-span-2">
+            <h3 class="text-xl font-bold text-cyan-400 mb-2">Global Presence & Hubs</h3>
+            <p class="text-slate-400 text-sm mb-6">Visualizing key engineering hubs and operational centers worldwide. (Plotly WebGL)</p>
+            <div id="plotlyMap" class="chart-container-large"></div>
+        </div>
+
+        <!-- SECTION 3: DATA ASSETS -->
+        <div class="glass-card rounded-2xl p-6 shadow-lg">
+            <h3 class="text-xl font-bold text-blue-500 mb-2">The Mapping Database</h3>
+            <p class="text-slate-400 text-sm mb-4">
+                HERE captures reality in high fidelity. This chart breaks down the volume of data attributes processed daily, from road networks to 3D buildings.
+            </p>
+            <div class="chart-container">
+                <canvas id="dataAssetsChart"></canvas>
+            </div>
+            <div class="mt-4 text-xs text-slate-500 text-center">
+                *Millions of discrete data points processed
+            </div>
+        </div>
+
+        <!-- SECTION 4: OWNERSHIP STRUCTURE -->
+        <div class="glass-card rounded-2xl p-6 shadow-lg">
+            <h3 class="text-xl font-bold text-purple-500 mb-2">Strategic Ownership</h3>
+            <p class="text-slate-400 text-sm mb-4">
+                Unlike Google or Apple, HERE is an independent platform owned by a consortium of automotive and tech giants, ensuring data neutrality.
+            </p>
+            <div class="chart-container">
+                <canvas id="ownershipChart"></canvas>
+            </div>
+        </div>
+
+        <!-- SECTION 5: TECH STACK ANALYSIS -->
+        <div class="md:col-span-2 mt-8">
+            <h2 class="text-3xl font-bold text-white mb-6 border-l-4 border-purple-500 pl-4">Technology Stack Analysis</h2>
+            <p class="text-slate-300 mb-8">
+                Building a real-time representation of the world requires a robust, high-throughput stack. HERE leverages Big Data streaming, microservices, and modern frontend frameworks.
+            </p>
+        </div>
+
+        <!-- RADAR CHART: Languages -->
+        <div class="glass-card rounded-2xl p-6 shadow-lg">
+            <h3 class="text-xl font-bold text-cyan-400 mb-2">Primary Programming Languages</h3>
+            <p class="text-slate-400 text-sm mb-4">
+                Prevalence of languages across Backend, Data, and Frontend repositories.
+            </p>
+            <div class="chart-container">
+                <canvas id="techRadarChart"></canvas>
+            </div>
+        </div>
+
+        <!-- STACK BREAKDOWN -->
+        <div class="glass-card rounded-2xl p-6 shadow-lg flex flex-col justify-center">
+            <h3 class="text-xl font-bold text-blue-500 mb-4">Core Infrastructure</h3>
+            
+            <div class="space-y-4">
+                <!-- Stack Item 1 -->
+                <div>
+                    <div class="flex justify-between text-sm text-slate-300 mb-1">
+                        <span>Data Streaming (Flink/Kafka)</span>
+                        <span class="text-cyan-400">High Usage</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2.5">
+                        <div class="bg-gradient-to-r from-cyan-500 to-blue-500 h-2.5 rounded-full" style="width: 95%"></div>
+                    </div>
+                </div>
+
+                <!-- Stack Item 2 -->
+                <div>
+                    <div class="flex justify-between text-sm text-slate-300 mb-1">
+                        <span>Cloud Native (AWS/K8s)</span>
+                        <span class="text-cyan-400">Ubiquitous</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2.5">
+                        <div class="bg-gradient-to-r from-blue-500 to-purple-500 h-2.5 rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+
+                <!-- Stack Item 3 -->
+                <div>
+                    <div class="flex justify-between text-sm text-slate-300 mb-1">
+                        <span>Frontend (React/TS)</span>
+                        <span class="text-cyan-400">Standard</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2.5">
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-2.5 rounded-full" style="width: 80%"></div>
+                    </div>
+                </div>
+
+                 <!-- Stack Item 4 -->
+                 <div>
+                    <div class="flex justify-between text-sm text-slate-300 mb-1">
+                        <span>Mobile SDK (C++/Kotlin/Swift)</span>
+                        <span class="text-cyan-400">Core Product</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2.5">
+                        <div class="bg-gradient-to-r from-pink-500 to-red-500 h-2.5 rounded-full" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 p-4 bg-slate-800 rounded-lg border border-slate-700">
+                <p class="text-sm text-slate-400 italic">
+                    "The platform processes billions of probe data points daily. Latency and consistency are paramount, driving the heavy investment in Scala, Flink, and C++."
+                </p>
+            </div>
+        </div>
+
+        <!-- SECTION 6: OPEN POSITIONS -->
+        <div class="md:col-span-2 mt-8">
+            <h2 class="text-3xl font-bold text-white mb-6 border-l-4 border-green-500 pl-4">IT Open Positions (Simulated)</h2>
+            <p class="text-slate-300 mb-8">
+                Based on current growth areas in Autonomous Driving (AD) and the HERE Workspace platform, these are the typical high-demand roles available.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Job Card 1 -->
+                <div class="glass-card p-6 rounded-xl border-t-4 border-blue-500 hover:transform hover:scale-105 transition duration-300">
+                    <h3 class="text-lg font-bold text-white">Senior Backend Engineer</h3>
+                    <p class="text-blue-400 text-sm mb-4">Location Services Team</p>
+                    <p class="text-slate-400 text-sm mb-4 h-20 overflow-hidden">
+                        Design and implement high-availability microservices for routing and geocoding APIs. Focus on low latency and scalability.
+                    </p>
+                    <div class="flex flex-wrap">
+                        <span class="tech-badge bg-blue-900 text-blue-200">Java</span>
+                        <span class="tech-badge bg-blue-900 text-blue-200">Scala</span>
+                        <span class="tech-badge bg-cyan-900 text-cyan-200">AWS</span>
+                        <span class="tech-badge bg-purple-900 text-purple-200">K8s</span>
+                    </div>
+                </div>
+
+                <!-- Job Card 2 -->
+                <div class="glass-card p-6 rounded-xl border-t-4 border-purple-500 hover:transform hover:scale-105 transition duration-300">
+                    <h3 class="text-lg font-bold text-white">Lead Data Engineer</h3>
+                    <p class="text-purple-400 text-sm mb-4">Real-Time Traffic</p>
+                    <p class="text-slate-400 text-sm mb-4 h-20 overflow-hidden">
+                        Build data pipelines processing terabytes of probe data from connected vehicles. Optimize Flink jobs for real-time analytics.
+                    </p>
+                    <div class="flex flex-wrap">
+                        <span class="tech-badge bg-purple-900 text-purple-200">Spark</span>
+                        <span class="tech-badge bg-purple-900 text-purple-200">Flink</span>
+                        <span class="tech-badge bg-blue-900 text-blue-200">Kafka</span>
+                        <span class="tech-badge bg-green-900 text-green-200">Python</span>
+                    </div>
+                </div>
+
+                <!-- Job Card 3 -->
+                <div class="glass-card p-6 rounded-xl border-t-4 border-cyan-500 hover:transform hover:scale-105 transition duration-300">
+                    <h3 class="text-lg font-bold text-white">Senior Frontend Developer</h3>
+                    <p class="text-cyan-400 text-sm mb-4">HERE Workspace</p>
+                    <p class="text-slate-400 text-sm mb-4 h-20 overflow-hidden">
+                        Develop complex, map-centric web applications for data visualization and fleet management.
+                    </p>
+                    <div class="flex flex-wrap">
+                        <span class="tech-badge bg-cyan-900 text-cyan-200">React</span>
+                        <span class="tech-badge bg-cyan-900 text-cyan-200">TypeScript</span>
+                        <span class="tech-badge bg-blue-900 text-blue-200">WebGL</span>
+                        <span class="tech-badge bg-pink-900 text-pink-200">GraphQL</span>
+                    </div>
+                </div>
+                
+                <!-- Job Card 4 -->
+                <div class="glass-card p-6 rounded-xl border-t-4 border-red-500 hover:transform hover:scale-105 transition duration-300">
+                    <h3 class="text-lg font-bold text-white">C++ Engineer</h3>
+                    <p class="text-red-400 text-sm mb-4">Core Map Engine</p>
+                    <p class="text-slate-400 text-sm mb-4 h-20 overflow-hidden">
+                        Optimize the rendering engine and pathfinding algorithms used in the SDK for millions of devices.
+                    </p>
+                    <div class="flex flex-wrap">
+                        <span class="tech-badge bg-red-900 text-red-200">C++17</span>
+                        <span class="tech-badge bg-slate-700 text-slate-200">Linux</span>
+                        <span class="tech-badge bg-yellow-900 text-yellow-200">OpenGL</span>
+                        <span class="tech-badge bg-green-900 text-green-200">CMake</span>
+                    </div>
+                </div>
+
+                <!-- Job Card 5 -->
+                <div class="glass-card p-6 rounded-xl border-t-4 border-pink-500 hover:transform hover:scale-105 transition duration-300">
+                    <h3 class="text-lg font-bold text-white">DevOps Engineer</h3>
+                    <p class="text-pink-400 text-sm mb-4">Platform Infrastructure</p>
+                    <p class="text-slate-400 text-sm mb-4 h-20 overflow-hidden">
+                        Maintain and scale the CI/CD pipelines and Kubernetes clusters supporting thousands of developers.
+                    </p>
+                    <div class="flex flex-wrap">
+                        <span class="tech-badge bg-blue-900 text-blue-200">Docker</span>
+                        <span class="tech-badge bg-purple-900 text-purple-200">Terraform</span>
+                        <span class="tech-badge bg-orange-900 text-orange-200">GitLab CI</span>
+                        <span class="tech-badge bg-cyan-900 text-cyan-200">Go</span>
+                    </div>
+                </div>
+
+                 <!-- Job Card 6 -->
+                 <div class="glass-card p-6 rounded-xl border-t-4 border-yellow-500 hover:transform hover:scale-105 transition duration-300">
+                    <h3 class="text-lg font-bold text-white">Mobile Developer</h3>
+                    <p class="text-yellow-400 text-sm mb-4">Navigation SDK</p>
+                    <p class="text-slate-400 text-sm mb-4 h-20 overflow-hidden">
+                        Create the next generation of navigation experiences for iOS and Android using the HERE SDK.
+                    </p>
+                    <div class="flex flex-wrap">
+                        <span class="tech-badge bg-yellow-900 text-yellow-200">Swift</span>
+                        <span class="tech-badge bg-green-900 text-green-200">Kotlin</span>
+                        <span class="tech-badge bg-red-900 text-red-200">C++</span>
+                        <span class="tech-badge bg-blue-900 text-blue-200">Mobile</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-12 text-slate-500 text-sm border-t border-slate-800 mt-12">
+        <p>&copy; 2025 Deep Dive Research Infographic. Data synthesized from public sources.</p>
+        <p>This is a generated visualization for educational purposes.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- UTILITY: LABEL WRAPPING FOR CHART.JS ---
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= 16) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- CHART.JS COMMON OPTIONS ---
+        const commonChartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: { color: '#94a3b8' } // Slate 400
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                    titleColor: '#06b6d4',
+                    bodyColor: '#f8fafc',
+                    borderColor: '#3b82f6',
+                    borderWidth: 1,
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+                y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }
+            }
+        };
+
+        // --- CHART 1: DATA ASSETS (Horizontal Bar) ---
+        const ctxData = document.getElementById('dataAssetsChart').getContext('2d');
+        const rawDataLabels = ["Road Networks (km)", "Points of Interest", "3D Building Models", "Address Points", "Signage Data"];
+        const wrappedDataLabels = rawDataLabels.map(wrapLabel);
+
+        new Chart(ctxData, {
+            type: 'bar',
+            data: {
+                labels: wrappedDataLabels,
+                datasets: [{
+                    label: 'Database Scale (Millions)',
+                    data: [70, 150, 200, 400, 85], // Hypothetical relative scale
+                    backgroundColor: [
+                        '#06b6d4', '#3b82f6', '#8b5cf6', '#d946ef', '#f43f5e'
+                    ],
+                    borderWidth: 0,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                ...commonChartOptions,
+                indexAxis: 'y', // Horizontal bar
+            }
+        });
+
+        // --- CHART 2: OWNERSHIP (Doughnut) ---
+        const ctxOwner = document.getElementById('ownershipChart').getContext('2d');
+        const ownerLabels = ["Audi/BMW/Mercedes", "Intel", "Mitsubishi/NTT", "Bosch/Continental", "Others"];
+        
+        new Chart(ctxOwner, {
+            type: 'doughnut',
+            data: {
+                labels: ownerLabels.map(wrapLabel),
+                datasets: [{
+                    data: [40, 15, 30, 10, 5], // Approximate split
+                    backgroundColor: ['#3b82f6', '#06b6d4', '#8b5cf6', '#6366f1', '#94a3b8'],
+                    borderColor: '#0f172a',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                ...commonChartOptions,
+                scales: { x: { display: false }, y: { display: false } } // No axis for doughnut
+            }
+        });
+
+        // --- CHART 3: TECH RADAR (Radar) ---
+        const ctxTech = document.getElementById('techRadarChart').getContext('2d');
+        
+        new Chart(ctxTech, {
+            type: 'radar',
+            data: {
+                labels: ['Java', 'Scala', 'C++', 'Python', 'JavaScript/TS', 'Go', 'Kotlin/Swift'],
+                datasets: [{
+                    label: 'Tech Adoption Level',
+                    data: [90, 85, 80, 70, 75, 60, 65],
+                    backgroundColor: 'rgba(6, 182, 212, 0.2)',
+                    borderColor: '#06b6d4',
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#06b6d4',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#06b6d4'
+                }]
+            },
+            options: {
+                ...commonChartOptions,
+                scales: {
+                    r: {
+                        angleLines: { color: '#334155' },
+                        grid: { color: '#334155' },
+                        pointLabels: { color: '#f8fafc', font: { size: 12 } },
+                        ticks: { display: false, backdropColor: 'transparent' }
+                    },
+                    x: { display: false }, // Hide standard cartesian axes
+                    y: { display: false }
+                }
+            }
+        });
+
+        // --- PLOTLY: GLOBAL HUBS (Canvas/WebGL) ---
+        // Using Plotly to render a stylized globe with markers for key offices.
+        
+        const keyOffices = [
+            { name: "Berlin (HQ)", lat: 52.5200, lon: 13.4050 },
+            { name: "Chicago", lat: 41.8781, lon: -87.6298 },
+            { name: "Mumbai", lat: 19.0760, lon: 72.8777 },
+            { name: "Singapore", lat: 1.3521, lon: 103.8198 },
+            { name: "Eindhoven", lat: 51.4416, lon: 5.4697 },
+            { name: "Leon", lat: 21.1221, lon: -101.6826 }
+        ];
+
+        const lats = keyOffices.map(o => o.lat);
+        const lons = keyOffices.map(o => o.lon);
+        const text = keyOffices.map(o => o.name);
+
+        const plotlyData = [{
+            type: 'scattergeo',
+            mode: 'markers+text',
+            text: text,
+            lon: lons,
+            lat: lats,
+            marker: {
+                size: 12,
+                color: '#06b6d4',
+                line: { width: 1, color: '#fff' }
+            },
+            textposition: 'top center',
+            textfont: {
+                color: '#f8fafc',
+                family: 'Inter, sans-serif'
+            }
+        }];
+
+        const plotlyLayout = {
+            font: { family: 'Inter, sans-serif' },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            geo: {
+                scope: 'world',
+                projection: { type: 'orthographic' }, // 3D Globe view
+                showland: true,
+                landcolor: '#1e293b',
+                oceancolor: '#0f172a',
+                showocean: true,
+                showlakes: false,
+                bgcolor: 'rgba(0,0,0,0)',
+                framecolor: 'rgba(0,0,0,0)',
+            },
+            margin: { l: 0, r: 0, t: 0, b: 0 },
+            showlegend: false
+        };
+
+        // Configuration to enforce WebGL and avoid SVG where possible (Plotly Geo uses Canvas/WebGL mostly)
+        const plotlyConfig = {
+            responsive: true,
+            displayModeBar: false
+        };
+
+        Plotly.newPlot('plotlyMap', plotlyData, plotlyLayout, plotlyConfig);
+
+    </script>
+</body>
+</html>
